@@ -1,0 +1,11 @@
+# Render Blueprint for Foodzilla — Food Delivery Time Prediction System
+# Deploy directly at https://dashboard.render.com -> New -> Blueprint
+services:
+  - type: web
+    name: foodzilla-delivery-time-prediction
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    healthCheckPath: /_stcore/health
+    autoDeploy: true

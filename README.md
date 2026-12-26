@@ -102,6 +102,26 @@ pytest -v
 
 ---
 
+## Deployment (Important: Why Netlify Returns 404)
+
+This project is a **Python / Streamlit web application** (entry point: `app.py`), **not** a static HTML or React/Vite site. There is no `index.html`, so **Netlify returns `Page not found (404)`** and cannot execute the Python Streamlit server or `scikit-learn` / `joblib` model.
+
+Deploy it on a Python-capable hosting platform instead:
+
+### Option A: Streamlit Community Cloud (Recommended — Free)
+1. Push this repository to a **public** GitHub repository (`main` branch).
+2. Open https://share.streamlit.io and sign in with GitHub.
+3. Click **Create app** → select your repository, branch `main`, and main file path `app.py`.
+4. Click **Deploy** (uses `requirements.txt` and `.streamlit/config.toml` automatically).
+
+### Option B: Render (Free Python Web Service)
+This repository includes a ready-to-use `render.yaml` Blueprint and `Procfile`.
+1. Push this repository to GitHub.
+2. Open https://dashboard.render.com → **New** → **Blueprint** → select your repository.
+3. Render automatically builds `requirements.txt` and starts Streamlit on `$PORT` with health check `/_stcore/health`.
+
+---
+
 ## Supported Input Features
 
 | Feature | Type | Dataset Values / Range |
