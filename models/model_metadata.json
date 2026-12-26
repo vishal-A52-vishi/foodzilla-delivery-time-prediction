@@ -1,0 +1,137 @@
+{
+  "best_model_name": "Linear Regression",
+  "selection_criterion": "Lowest Test RMSE (tie-broken by highest Test R\u00b2)",
+  "best_model_metrics": {
+    "MAE": 3.0704,
+    "RMSE": 3.8642,
+    "R2": 0.9545,
+    "Train_R2": 0.9512,
+    "CV_MAE": 3.1933,
+    "CV_RMSE": 4.0013,
+    "CV_R2": 0.9508
+  },
+  "dataset_info": {
+    "filename": "06_food_delivery_time.csv",
+    "n_rows": 5000,
+    "n_columns": 8,
+    "n_train": 4000,
+    "n_test": 1000,
+    "test_size": 0.2,
+    "random_state": 42,
+    "cv_folds": 5,
+    "missing_values": 0,
+    "exact_duplicates": 0
+  },
+  "feature_columns": [
+    "preparation_time_min",
+    "distance_km",
+    "active_orders_nearby",
+    "order_hour",
+    "traffic",
+    "weather"
+  ],
+  "numeric_features": [
+    "preparation_time_min",
+    "distance_km",
+    "active_orders_nearby",
+    "order_hour"
+  ],
+  "categorical_features": [
+    "traffic",
+    "weather"
+  ],
+  "target_column": "delivery_time_min",
+  "excluded_columns": [
+    "order_id"
+  ],
+  "category_values": {
+    "traffic": [
+      "high",
+      "low",
+      "medium"
+    ],
+    "weather": [
+      "clear",
+      "rain",
+      "windy"
+    ]
+  },
+  "numeric_ranges": {
+    "preparation_time_min": {
+      "min": 5.0,
+      "max": 91.5,
+      "median": 16.8,
+      "mean": 19.02
+    },
+    "distance_km": {
+      "min": 0.5,
+      "max": 20.0,
+      "median": 10.225000000000001,
+      "mean": 10.28
+    },
+    "active_orders_nearby": {
+      "min": 1.0,
+      "max": 11.0,
+      "median": 6.0,
+      "mean": 5.96
+    },
+    "order_hour": {
+      "min": 8.0,
+      "max": 23.0,
+      "median": 16.0,
+      "mean": 15.49
+    }
+  },
+  "preprocessing_summary": {
+    "numeric": "SimpleImputer(strategy='median') + StandardScaler()",
+    "categorical": "SimpleImputer(strategy='most_frequent') + OneHotEncoder(handle_unknown='ignore')",
+    "saved_inside_pipeline": true,
+    "artifact_path": "models/best_model.pkl"
+  },
+  "feature_importance": [
+    {
+      "feature": "distance_km",
+      "importance": 0.965,
+      "std": 0.0336
+    },
+    {
+      "feature": "preparation_time_min",
+      "importance": 0.6218,
+      "std": 0.021
+    },
+    {
+      "feature": "traffic",
+      "importance": 0.2544,
+      "std": 0.0064
+    },
+    {
+      "feature": "active_orders_nearby",
+      "importance": 0.0785,
+      "std": 0.003
+    },
+    {
+      "feature": "weather",
+      "importance": 0.0771,
+      "std": 0.0041
+    },
+    {
+      "feature": "order_hour",
+      "importance": 0.0,
+      "std": 0.0
+    }
+  ],
+  "linear_coefficients": {
+    "intercept": 59.7775,
+    "num__preparation_time_min": 9.7904,
+    "num__distance_km": 12.1922,
+    "num__active_orders_nearby": 3.5489,
+    "num__order_hour": 0.0048,
+    "cat__traffic_high": 9.4834,
+    "cat__traffic_low": -8.7126,
+    "cat__traffic_medium": -0.7707,
+    "cat__weather_clear": -2.9758,
+    "cat__weather_rain": 6.1006,
+    "cat__weather_windy": -3.1247
+  },
+  "trained_at_utc": "2026-12-26T07:30:19.566902+00:00"
+}

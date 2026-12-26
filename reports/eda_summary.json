@@ -1,0 +1,97 @@
+{
+  "n_rows": 5000,
+  "n_columns": 8,
+  "n_input_features": 6,
+  "input_features": [
+    "preparation_time_min",
+    "distance_km",
+    "traffic",
+    "weather",
+    "active_orders_nearby",
+    "order_hour"
+  ],
+  "numeric_features": [
+    "preparation_time_min",
+    "distance_km",
+    "active_orders_nearby",
+    "order_hour"
+  ],
+  "categorical_features": [
+    "traffic",
+    "weather"
+  ],
+  "target_column": "delivery_time_min",
+  "missing_values": {
+    "order_id": 0,
+    "preparation_time_min": 0,
+    "distance_km": 0,
+    "traffic": 0,
+    "weather": 0,
+    "active_orders_nearby": 0,
+    "order_hour": 0,
+    "delivery_time_min": 0
+  },
+  "total_missing_values": 0,
+  "duplicate_rows": 0,
+  "duplicate_feature_rows": 0,
+  "unique_order_ids": 5000,
+  "target_stats": {
+    "mean": 56.84,
+    "median": 56.5,
+    "std": 18.09,
+    "min": 8.3,
+    "max": 133.1,
+    "q25": 44.0,
+    "q75": 68.6
+  },
+  "feature_ranges": {
+    "preparation_time_min": {
+      "min": 5.0,
+      "max": 91.5,
+      "mean": 19.02
+    },
+    "distance_km": {
+      "min": 0.5,
+      "max": 20.0,
+      "mean": 10.28
+    },
+    "active_orders_nearby": {
+      "min": 1.0,
+      "max": 11.0,
+      "mean": 5.96
+    },
+    "order_hour": {
+      "min": 8.0,
+      "max": 23.0,
+      "mean": 15.49
+    }
+  },
+  "categorical_counts": {
+    "traffic": {
+      "medium": 2244,
+      "low": 1825,
+      "high": 931
+    },
+    "weather": {
+      "clear": 3521,
+      "rain": 977,
+      "windy": 502
+    }
+  },
+  "mean_delivery_by_traffic": {
+    "low": 49.92,
+    "medium": 57.42,
+    "high": 69.0
+  },
+  "mean_delivery_by_weather": {
+    "windy": 54.82,
+    "clear": 55.17,
+    "rain": 63.86
+  },
+  "target_correlations": {
+    "distance_km": 0.6738,
+    "preparation_time_min": 0.5258,
+    "active_orders_nearby": 0.196,
+    "order_hour": -0.0032
+  }
+}
