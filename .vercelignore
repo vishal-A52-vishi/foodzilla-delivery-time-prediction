@@ -1,0 +1,22 @@
+# Exclude Python/Streamlit server and training artifacts from Vercel uploads
+# so Vercel serves the pre-built static `dist/` frontend without invoking
+# the Python runtime (which expects Flask/FastAPI `app`/`application`/`handler`).
+# All files remain intact in Git for Streamlit Community Cloud, Render, and Netlify.
+app.py
+train.py
+eda.py
+build_netlify.py
+test_project.py
+requirements.txt
+render.yaml
+Procfile
+netlify.toml
+06_food_delivery_time.csv
+dataset/
+models/
+notebooks/
+reports/
+.streamlit/
+__pycache__/
+.pytest_cache/
+*.pyc
