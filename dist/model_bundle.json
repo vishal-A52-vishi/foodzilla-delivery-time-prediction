@@ -1,0 +1,3487 @@
+{
+  "app_name": "Foodzilla",
+  "project_title": "Food Delivery Time Prediction System",
+  "creators": [
+    "VISHAL A",
+    "RAM KUMAR V",
+    "SARAN KUMAR R",
+    "VIGNESHWARAN"
+  ],
+  "metadata": {
+    "best_model_name": "Linear Regression",
+    "selection_criterion": "Lowest Test RMSE (tie-broken by highest Test R\u00b2)",
+    "best_model_metrics": {
+      "MAE": 3.0704,
+      "RMSE": 3.8642,
+      "R2": 0.9545,
+      "Train_R2": 0.9512,
+      "CV_MAE": 3.1933,
+      "CV_RMSE": 4.0013,
+      "CV_R2": 0.9508
+    },
+    "dataset_info": {
+      "filename": "06_food_delivery_time.csv",
+      "n_rows": 5000,
+      "n_columns": 8,
+      "n_train": 4000,
+      "n_test": 1000,
+      "test_size": 0.2,
+      "random_state": 42,
+      "cv_folds": 5,
+      "missing_values": 0,
+      "exact_duplicates": 0
+    },
+    "feature_columns": [
+      "preparation_time_min",
+      "distance_km",
+      "active_orders_nearby",
+      "order_hour",
+      "traffic",
+      "weather"
+    ],
+    "numeric_features": [
+      "preparation_time_min",
+      "distance_km",
+      "active_orders_nearby",
+      "order_hour"
+    ],
+    "categorical_features": [
+      "traffic",
+      "weather"
+    ],
+    "target_column": "delivery_time_min",
+    "excluded_columns": [
+      "order_id"
+    ],
+    "category_values": {
+      "traffic": [
+        "high",
+        "low",
+        "medium"
+      ],
+      "weather": [
+        "clear",
+        "rain",
+        "windy"
+      ]
+    },
+    "numeric_ranges": {
+      "preparation_time_min": {
+        "min": 5.0,
+        "max": 91.5,
+        "median": 16.8,
+        "mean": 19.02
+      },
+      "distance_km": {
+        "min": 0.5,
+        "max": 20.0,
+        "median": 10.225000000000001,
+        "mean": 10.28
+      },
+      "active_orders_nearby": {
+        "min": 1.0,
+        "max": 11.0,
+        "median": 6.0,
+        "mean": 5.96
+      },
+      "order_hour": {
+        "min": 8.0,
+        "max": 23.0,
+        "median": 16.0,
+        "mean": 15.49
+      }
+    },
+    "preprocessing_summary": {
+      "numeric": "SimpleImputer(strategy='median') + StandardScaler()",
+      "categorical": "SimpleImputer(strategy='most_frequent') + OneHotEncoder(handle_unknown='ignore')",
+      "saved_inside_pipeline": true,
+      "artifact_path": "models/best_model.pkl"
+    },
+    "feature_importance": [
+      {
+        "feature": "distance_km",
+        "importance": 0.965,
+        "std": 0.0336
+      },
+      {
+        "feature": "preparation_time_min",
+        "importance": 0.6218,
+        "std": 0.021
+      },
+      {
+        "feature": "traffic",
+        "importance": 0.2544,
+        "std": 0.0064
+      },
+      {
+        "feature": "active_orders_nearby",
+        "importance": 0.0785,
+        "std": 0.003
+      },
+      {
+        "feature": "weather",
+        "importance": 0.0771,
+        "std": 0.0041
+      },
+      {
+        "feature": "order_hour",
+        "importance": 0.0,
+        "std": 0.0
+      }
+    ],
+    "linear_coefficients": {
+      "intercept": 59.7775,
+      "num__preparation_time_min": 9.7904,
+      "num__distance_km": 12.1922,
+      "num__active_orders_nearby": 3.5489,
+      "num__order_hour": 0.0048,
+      "cat__traffic_high": 9.4834,
+      "cat__traffic_low": -8.7126,
+      "cat__traffic_medium": -0.7707,
+      "cat__weather_clear": -2.9758,
+      "cat__weather_rain": 6.1006,
+      "cat__weather_windy": -3.1247
+    },
+    "trained_at_utc": "2026-12-26T07:30:19.566902+00:00"
+  },
+  "eda_summary": {
+    "n_rows": 5000,
+    "n_columns": 8,
+    "n_input_features": 6,
+    "input_features": [
+      "preparation_time_min",
+      "distance_km",
+      "traffic",
+      "weather",
+      "active_orders_nearby",
+      "order_hour"
+    ],
+    "numeric_features": [
+      "preparation_time_min",
+      "distance_km",
+      "active_orders_nearby",
+      "order_hour"
+    ],
+    "categorical_features": [
+      "traffic",
+      "weather"
+    ],
+    "target_column": "delivery_time_min",
+    "missing_values": {
+      "order_id": 0,
+      "preparation_time_min": 0,
+      "distance_km": 0,
+      "traffic": 0,
+      "weather": 0,
+      "active_orders_nearby": 0,
+      "order_hour": 0,
+      "delivery_time_min": 0
+    },
+    "total_missing_values": 0,
+    "duplicate_rows": 0,
+    "duplicate_feature_rows": 0,
+    "unique_order_ids": 5000,
+    "target_stats": {
+      "mean": 56.84,
+      "median": 56.5,
+      "std": 18.09,
+      "min": 8.3,
+      "max": 133.1,
+      "q25": 44.0,
+      "q75": 68.6
+    },
+    "feature_ranges": {
+      "preparation_time_min": {
+        "min": 5.0,
+        "max": 91.5,
+        "mean": 19.02
+      },
+      "distance_km": {
+        "min": 0.5,
+        "max": 20.0,
+        "mean": 10.28
+      },
+      "active_orders_nearby": {
+        "min": 1.0,
+        "max": 11.0,
+        "mean": 5.96
+      },
+      "order_hour": {
+        "min": 8.0,
+        "max": 23.0,
+        "mean": 15.49
+      }
+    },
+    "categorical_counts": {
+      "traffic": {
+        "medium": 2244,
+        "low": 1825,
+        "high": 931
+      },
+      "weather": {
+        "clear": 3521,
+        "rain": 977,
+        "windy": 502
+      }
+    },
+    "mean_delivery_by_traffic": {
+      "low": 49.92,
+      "medium": 57.42,
+      "high": 69.0
+    },
+    "mean_delivery_by_weather": {
+      "windy": 54.82,
+      "clear": 55.17,
+      "rain": 63.86
+    },
+    "target_correlations": {
+      "distance_km": 0.6738,
+      "preparation_time_min": 0.5258,
+      "active_orders_nearby": 0.196,
+      "order_hour": -0.0032
+    }
+  },
+  "model_comparison": [
+    {
+      "Rank": 1,
+      "Model": "Linear Regression",
+      "MAE": 3.0704,
+      "RMSE": 3.8642,
+      "R2": 0.9545,
+      "Train_MAE": 3.1851,
+      "Train_RMSE": 3.9934,
+      "Train_R2": 0.9512,
+      "CV_MAE": 3.1933,
+      "CV_RMSE": 4.0013,
+      "CV_R2": 0.9508,
+      "Fit_Time_Sec": 0.0234
+    },
+    {
+      "Rank": 2,
+      "Model": "Random Forest Regressor",
+      "MAE": 3.6615,
+      "RMSE": 4.6452,
+      "R2": 0.9342,
+      "Train_MAE": 1.8539,
+      "Train_RMSE": 2.3955,
+      "Train_R2": 0.9824,
+      "CV_MAE": 3.8498,
+      "CV_RMSE": 4.9177,
+      "CV_R2": 0.9256,
+      "Fit_Time_Sec": 0.8516
+    },
+    {
+      "Rank": 3,
+      "Model": "K-Nearest Neighbors Regressor",
+      "MAE": 4.085,
+      "RMSE": 5.2309,
+      "R2": 0.9166,
+      "Train_MAE": 0.0,
+      "Train_RMSE": 0.0,
+      "Train_R2": 1.0,
+      "CV_MAE": 4.2147,
+      "CV_RMSE": 5.4034,
+      "CV_R2": 0.9104,
+      "Fit_Time_Sec": 0.0309
+    },
+    {
+      "Rank": 4,
+      "Model": "Decision Tree Regressor",
+      "MAE": 4.7682,
+      "RMSE": 6.0811,
+      "R2": 0.8872,
+      "Train_MAE": 3.2681,
+      "Train_RMSE": 4.177,
+      "Train_R2": 0.9466,
+      "CV_MAE": 4.9791,
+      "CV_RMSE": 6.3796,
+      "CV_R2": 0.875,
+      "Fit_Time_Sec": 0.0407
+    }
+  ],
+  "model_weights": {
+    "model_type": "LinearRegression",
+    "numeric_features": [
+      "preparation_time_min",
+      "distance_km",
+      "active_orders_nearby",
+      "order_hour"
+    ],
+    "scaler_mean": [
+      19.001025,
+      10.27152,
+      5.965,
+      15.4545
+    ],
+    "scaler_scale": [
+      9.810278867054443,
+      5.53878822844853,
+      3.1397890056499023,
+      4.5659533232393
+    ],
+    "categorical_features": [
+      "traffic",
+      "weather"
+    ],
+    "categories": {
+      "traffic": [
+        "high",
+        "low",
+        "medium"
+      ],
+      "weather": [
+        "clear",
+        "rain",
+        "windy"
+      ]
+    },
+    "intercept": 59.77752287158931,
+    "coefficients": {
+      "num__preparation_time_min": 9.790375049716586,
+      "num__distance_km": 12.192228875349047,
+      "num__active_orders_nearby": 3.548935336883995,
+      "num__order_hour": 0.004757799693192174,
+      "cat__traffic_high": 9.483350518715682,
+      "cat__traffic_low": -8.712612205209421,
+      "cat__traffic_medium": -0.7707383135062625,
+      "cat__weather_clear": -2.9758166401472788,
+      "cat__weather_rain": 6.100557250241503,
+      "cat__weather_windy": -3.1247406100942277
+    }
+  },
+  "stats_rows": [
+    {
+      "column": "preparation_time_min",
+      "count": 5000.0,
+      "mean": 19.02,
+      "std": 9.85,
+      "min": 5.0,
+      "25%": 11.9,
+      "50%": 16.8,
+      "75%": 23.8,
+      "max": 91.5
+    },
+    {
+      "column": "distance_km",
+      "count": 5000.0,
+      "mean": 10.28,
+      "std": 5.59,
+      "min": 0.5,
+      "25%": 5.66,
+      "50%": 10.23,
+      "75%": 15.1,
+      "max": 20.0
+    },
+    {
+      "column": "active_orders_nearby",
+      "count": 5000.0,
+      "mean": 5.96,
+      "std": 3.15,
+      "min": 1.0,
+      "25%": 3.0,
+      "50%": 6.0,
+      "75%": 9.0,
+      "max": 11.0
+    },
+    {
+      "column": "order_hour",
+      "count": 5000.0,
+      "mean": 15.49,
+      "std": 4.6,
+      "min": 8.0,
+      "25%": 12.0,
+      "50%": 16.0,
+      "75%": 19.0,
+      "max": 23.0
+    },
+    {
+      "column": "delivery_time_min",
+      "count": 5000.0,
+      "mean": 56.84,
+      "std": 18.09,
+      "min": 8.3,
+      "25%": 44.0,
+      "50%": 56.5,
+      "75%": 68.6,
+      "max": 133.1
+    }
+  ],
+  "missing_rows": [
+    {
+      "column": "order_id",
+      "dtype": "int64",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 5000
+    },
+    {
+      "column": "preparation_time_min",
+      "dtype": "float64",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 473
+    },
+    {
+      "column": "distance_km",
+      "dtype": "float64",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 1809
+    },
+    {
+      "column": "traffic",
+      "dtype": "object",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 3
+    },
+    {
+      "column": "weather",
+      "dtype": "object",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 3
+    },
+    {
+      "column": "active_orders_nearby",
+      "dtype": "int64",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 11
+    },
+    {
+      "column": "order_hour",
+      "dtype": "int64",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 16
+    },
+    {
+      "column": "delivery_time_min",
+      "dtype": "float64",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 862
+    }
+  ],
+  "preview_rows": [
+    {
+      "order_id": 1,
+      "preparation_time_min": 10.1,
+      "distance_km": 10.56,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 1,
+      "order_hour": 23,
+      "delivery_time_min": 53.5
+    },
+    {
+      "order_id": 2,
+      "preparation_time_min": 19.3,
+      "distance_km": 7.95,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 20,
+      "delivery_time_min": 47.9
+    },
+    {
+      "order_id": 3,
+      "preparation_time_min": 7.6,
+      "distance_km": 9.43,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 10,
+      "delivery_time_min": 50.6
+    },
+    {
+      "order_id": 4,
+      "preparation_time_min": 12.8,
+      "distance_km": 13.35,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 21,
+      "delivery_time_min": 69.8
+    },
+    {
+      "order_id": 5,
+      "preparation_time_min": 11.9,
+      "distance_km": 4.78,
+      "traffic": "high",
+      "weather": "rain",
+      "active_orders_nearby": 10,
+      "order_hour": 23,
+      "delivery_time_min": 56.5
+    },
+    {
+      "order_id": 6,
+      "preparation_time_min": 17.2,
+      "distance_km": 14.46,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 19,
+      "delivery_time_min": 57.4
+    },
+    {
+      "order_id": 7,
+      "preparation_time_min": 7.2,
+      "distance_km": 2.44,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 1,
+      "order_hour": 13,
+      "delivery_time_min": 31.6
+    },
+    {
+      "order_id": 8,
+      "preparation_time_min": 34.0,
+      "distance_km": 9.52,
+      "traffic": "high",
+      "weather": "windy",
+      "active_orders_nearby": 7,
+      "order_hour": 13,
+      "delivery_time_min": 79.9
+    },
+    {
+      "order_id": 9,
+      "preparation_time_min": 19.4,
+      "distance_km": 0.9,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 12,
+      "delivery_time_min": 33.4
+    },
+    {
+      "order_id": 10,
+      "preparation_time_min": 16.6,
+      "distance_km": 11.31,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 22,
+      "delivery_time_min": 52.5
+    },
+    {
+      "order_id": 11,
+      "preparation_time_min": 6.1,
+      "distance_km": 12.02,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 1,
+      "order_hour": 21,
+      "delivery_time_min": 46.2
+    },
+    {
+      "order_id": 12,
+      "preparation_time_min": 25.9,
+      "distance_km": 10.99,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 22,
+      "delivery_time_min": 72.3
+    },
+    {
+      "order_id": 13,
+      "preparation_time_min": 22.6,
+      "distance_km": 6.79,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 22,
+      "delivery_time_min": 62.6
+    },
+    {
+      "order_id": 14,
+      "preparation_time_min": 17.4,
+      "distance_km": 10.35,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 12,
+      "delivery_time_min": 41.3
+    },
+    {
+      "order_id": 15,
+      "preparation_time_min": 47.5,
+      "distance_km": 5.58,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 11,
+      "delivery_time_min": 76.6
+    },
+    {
+      "order_id": 16,
+      "preparation_time_min": 7.5,
+      "distance_km": 15.25,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 12,
+      "delivery_time_min": 45.0
+    },
+    {
+      "order_id": 17,
+      "preparation_time_min": 6.6,
+      "distance_km": 0.51,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 1,
+      "order_hour": 11,
+      "delivery_time_min": 29.0
+    },
+    {
+      "order_id": 18,
+      "preparation_time_min": 25.4,
+      "distance_km": 9.82,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 10,
+      "delivery_time_min": 64.2
+    },
+    {
+      "order_id": 19,
+      "preparation_time_min": 24.7,
+      "distance_km": 19.36,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 7,
+      "order_hour": 22,
+      "delivery_time_min": 74.0
+    },
+    {
+      "order_id": 20,
+      "preparation_time_min": 19.3,
+      "distance_km": 7.1,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 20,
+      "delivery_time_min": 43.2
+    },
+    {
+      "order_id": 21,
+      "preparation_time_min": 23.6,
+      "distance_km": 19.64,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 10,
+      "delivery_time_min": 83.9
+    },
+    {
+      "order_id": 22,
+      "preparation_time_min": 14.4,
+      "distance_km": 6.76,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 5,
+      "order_hour": 8,
+      "delivery_time_min": 45.8
+    },
+    {
+      "order_id": 23,
+      "preparation_time_min": 20.1,
+      "distance_km": 19.99,
+      "traffic": "high",
+      "weather": "windy",
+      "active_orders_nearby": 4,
+      "order_hour": 15,
+      "delivery_time_min": 92.2
+    },
+    {
+      "order_id": 24,
+      "preparation_time_min": 14.5,
+      "distance_km": 9.32,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 3,
+      "order_hour": 15,
+      "delivery_time_min": 46.4
+    },
+    {
+      "order_id": 25,
+      "preparation_time_min": 11.8,
+      "distance_km": 17.64,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 7,
+      "order_hour": 23,
+      "delivery_time_min": 65.7
+    },
+    {
+      "order_id": 26,
+      "preparation_time_min": 20.4,
+      "distance_km": 7.08,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 9,
+      "delivery_time_min": 45.1
+    },
+    {
+      "order_id": 27,
+      "preparation_time_min": 10.6,
+      "distance_km": 9.69,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 4,
+      "order_hour": 22,
+      "delivery_time_min": 46.6
+    },
+    {
+      "order_id": 28,
+      "preparation_time_min": 20.9,
+      "distance_km": 10.23,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 1,
+      "order_hour": 21,
+      "delivery_time_min": 51.0
+    },
+    {
+      "order_id": 29,
+      "preparation_time_min": 35.9,
+      "distance_km": 12.05,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 8,
+      "delivery_time_min": 63.6
+    },
+    {
+      "order_id": 30,
+      "preparation_time_min": 10.5,
+      "distance_km": 13.76,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 23,
+      "delivery_time_min": 62.2
+    },
+    {
+      "order_id": 31,
+      "preparation_time_min": 10.9,
+      "distance_km": 14.86,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 18,
+      "delivery_time_min": 63.6
+    },
+    {
+      "order_id": 32,
+      "preparation_time_min": 50.5,
+      "distance_km": 6.38,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 5,
+      "order_hour": 17,
+      "delivery_time_min": 75.8
+    },
+    {
+      "order_id": 33,
+      "preparation_time_min": 17.2,
+      "distance_km": 2.07,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 9,
+      "delivery_time_min": 39.8
+    },
+    {
+      "order_id": 34,
+      "preparation_time_min": 19.7,
+      "distance_km": 2.73,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 21,
+      "delivery_time_min": 38.3
+    },
+    {
+      "order_id": 35,
+      "preparation_time_min": 8.7,
+      "distance_km": 19.49,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 8,
+      "delivery_time_min": 69.5
+    },
+    {
+      "order_id": 36,
+      "preparation_time_min": 16.5,
+      "distance_km": 15.97,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 1,
+      "order_hour": 13,
+      "delivery_time_min": 61.2
+    },
+    {
+      "order_id": 37,
+      "preparation_time_min": 31.4,
+      "distance_km": 7.59,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 7,
+      "order_hour": 19,
+      "delivery_time_min": 59.4
+    },
+    {
+      "order_id": 38,
+      "preparation_time_min": 25.6,
+      "distance_km": 5.15,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 11,
+      "order_hour": 21,
+      "delivery_time_min": 58.2
+    },
+    {
+      "order_id": 39,
+      "preparation_time_min": 28.9,
+      "distance_km": 2.86,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 8,
+      "order_hour": 16,
+      "delivery_time_min": 60.4
+    },
+    {
+      "order_id": 40,
+      "preparation_time_min": 20.1,
+      "distance_km": 14.37,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 23,
+      "delivery_time_min": 74.0
+    },
+    {
+      "order_id": 41,
+      "preparation_time_min": 16.4,
+      "distance_km": 19.74,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 1,
+      "order_hour": 23,
+      "delivery_time_min": 64.6
+    },
+    {
+      "order_id": 42,
+      "preparation_time_min": 16.3,
+      "distance_km": 10.39,
+      "traffic": "high",
+      "weather": "windy",
+      "active_orders_nearby": 8,
+      "order_hour": 23,
+      "delivery_time_min": 61.7
+    },
+    {
+      "order_id": 43,
+      "preparation_time_min": 15.7,
+      "distance_km": 10.46,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 23,
+      "delivery_time_min": 60.1
+    },
+    {
+      "order_id": 44,
+      "preparation_time_min": 8.6,
+      "distance_km": 6.85,
+      "traffic": "high",
+      "weather": "windy",
+      "active_orders_nearby": 11,
+      "order_hour": 23,
+      "delivery_time_min": 55.0
+    },
+    {
+      "order_id": 45,
+      "preparation_time_min": 11.9,
+      "distance_km": 19.04,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 20,
+      "delivery_time_min": 57.2
+    },
+    {
+      "order_id": 46,
+      "preparation_time_min": 13.2,
+      "distance_km": 11.84,
+      "traffic": "low",
+      "weather": "windy",
+      "active_orders_nearby": 4,
+      "order_hour": 21,
+      "delivery_time_min": 48.2
+    },
+    {
+      "order_id": 47,
+      "preparation_time_min": 10.5,
+      "distance_km": 10.94,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 9,
+      "order_hour": 18,
+      "delivery_time_min": 63.0
+    },
+    {
+      "order_id": 48,
+      "preparation_time_min": 11.1,
+      "distance_km": 16.7,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 11,
+      "delivery_time_min": 63.4
+    },
+    {
+      "order_id": 49,
+      "preparation_time_min": 17.9,
+      "distance_km": 11.31,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 7,
+      "order_hour": 20,
+      "delivery_time_min": 64.5
+    },
+    {
+      "order_id": 50,
+      "preparation_time_min": 6.4,
+      "distance_km": 7.57,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 9,
+      "order_hour": 11,
+      "delivery_time_min": 39.7
+    },
+    {
+      "order_id": 51,
+      "preparation_time_min": 12.7,
+      "distance_km": 6.26,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 1,
+      "order_hour": 12,
+      "delivery_time_min": 28.2
+    },
+    {
+      "order_id": 52,
+      "preparation_time_min": 7.5,
+      "distance_km": 15.35,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 9,
+      "order_hour": 21,
+      "delivery_time_min": 57.7
+    },
+    {
+      "order_id": 53,
+      "preparation_time_min": 12.2,
+      "distance_km": 14.49,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 7,
+      "order_hour": 15,
+      "delivery_time_min": 61.9
+    },
+    {
+      "order_id": 54,
+      "preparation_time_min": 9.5,
+      "distance_km": 3.91,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 9,
+      "order_hour": 23,
+      "delivery_time_min": 35.6
+    },
+    {
+      "order_id": 55,
+      "preparation_time_min": 28.4,
+      "distance_km": 10.65,
+      "traffic": "medium",
+      "weather": "windy",
+      "active_orders_nearby": 10,
+      "order_hour": 15,
+      "delivery_time_min": 70.2
+    },
+    {
+      "order_id": 56,
+      "preparation_time_min": 25.6,
+      "distance_km": 13.13,
+      "traffic": "medium",
+      "weather": "windy",
+      "active_orders_nearby": 11,
+      "order_hour": 17,
+      "delivery_time_min": 71.5
+    },
+    {
+      "order_id": 57,
+      "preparation_time_min": 36.9,
+      "distance_km": 8.98,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 9,
+      "order_hour": 17,
+      "delivery_time_min": 75.2
+    },
+    {
+      "order_id": 58,
+      "preparation_time_min": 12.9,
+      "distance_km": 7.46,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 5,
+      "order_hour": 19,
+      "delivery_time_min": 40.8
+    },
+    {
+      "order_id": 59,
+      "preparation_time_min": 22.5,
+      "distance_km": 15.31,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 10,
+      "delivery_time_min": 61.4
+    },
+    {
+      "order_id": 60,
+      "preparation_time_min": 12.7,
+      "distance_km": 3.9,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 8,
+      "delivery_time_min": 34.0
+    },
+    {
+      "order_id": 61,
+      "preparation_time_min": 16.7,
+      "distance_km": 13.69,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 2,
+      "order_hour": 21,
+      "delivery_time_min": 70.3
+    },
+    {
+      "order_id": 62,
+      "preparation_time_min": 19.0,
+      "distance_km": 1.77,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 7,
+      "order_hour": 19,
+      "delivery_time_min": 35.2
+    },
+    {
+      "order_id": 63,
+      "preparation_time_min": 22.9,
+      "distance_km": 3.14,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 2,
+      "order_hour": 18,
+      "delivery_time_min": 43.7
+    },
+    {
+      "order_id": 64,
+      "preparation_time_min": 18.5,
+      "distance_km": 16.98,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 10,
+      "delivery_time_min": 61.7
+    },
+    {
+      "order_id": 65,
+      "preparation_time_min": 38.2,
+      "distance_km": 8.95,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 15,
+      "delivery_time_min": 67.5
+    },
+    {
+      "order_id": 66,
+      "preparation_time_min": 15.3,
+      "distance_km": 18.56,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 14,
+      "delivery_time_min": 74.2
+    },
+    {
+      "order_id": 67,
+      "preparation_time_min": 6.1,
+      "distance_km": 15.31,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 18,
+      "delivery_time_min": 59.8
+    },
+    {
+      "order_id": 68,
+      "preparation_time_min": 12.1,
+      "distance_km": 13.85,
+      "traffic": "medium",
+      "weather": "windy",
+      "active_orders_nearby": 10,
+      "order_hour": 11,
+      "delivery_time_min": 62.0
+    },
+    {
+      "order_id": 69,
+      "preparation_time_min": 9.7,
+      "distance_km": 7.02,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 11,
+      "delivery_time_min": 37.8
+    },
+    {
+      "order_id": 70,
+      "preparation_time_min": 14.9,
+      "distance_km": 19.77,
+      "traffic": "high",
+      "weather": "rain",
+      "active_orders_nearby": 7,
+      "order_hour": 21,
+      "delivery_time_min": 89.6
+    },
+    {
+      "order_id": 71,
+      "preparation_time_min": 45.0,
+      "distance_km": 19.38,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 5,
+      "order_hour": 9,
+      "delivery_time_min": 99.8
+    },
+    {
+      "order_id": 72,
+      "preparation_time_min": 34.2,
+      "distance_km": 10.43,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 14,
+      "delivery_time_min": 72.2
+    },
+    {
+      "order_id": 73,
+      "preparation_time_min": 32.3,
+      "distance_km": 13.96,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 5,
+      "order_hour": 18,
+      "delivery_time_min": 78.7
+    },
+    {
+      "order_id": 74,
+      "preparation_time_min": 16.5,
+      "distance_km": 1.09,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 5,
+      "order_hour": 9,
+      "delivery_time_min": 35.1
+    },
+    {
+      "order_id": 75,
+      "preparation_time_min": 17.9,
+      "distance_km": 14.09,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 17,
+      "delivery_time_min": 73.4
+    },
+    {
+      "order_id": 76,
+      "preparation_time_min": 19.0,
+      "distance_km": 18.84,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 1,
+      "order_hour": 9,
+      "delivery_time_min": 72.6
+    },
+    {
+      "order_id": 77,
+      "preparation_time_min": 25.0,
+      "distance_km": 0.64,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 9,
+      "order_hour": 22,
+      "delivery_time_min": 37.6
+    },
+    {
+      "order_id": 78,
+      "preparation_time_min": 25.3,
+      "distance_km": 4.13,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 17,
+      "delivery_time_min": 49.4
+    },
+    {
+      "order_id": 79,
+      "preparation_time_min": 24.4,
+      "distance_km": 6.64,
+      "traffic": "medium",
+      "weather": "windy",
+      "active_orders_nearby": 1,
+      "order_hour": 23,
+      "delivery_time_min": 51.1
+    },
+    {
+      "order_id": 80,
+      "preparation_time_min": 7.2,
+      "distance_km": 9.62,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 7,
+      "order_hour": 13,
+      "delivery_time_min": 31.3
+    },
+    {
+      "order_id": 81,
+      "preparation_time_min": 16.3,
+      "distance_km": 16.13,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 1,
+      "order_hour": 17,
+      "delivery_time_min": 71.6
+    },
+    {
+      "order_id": 82,
+      "preparation_time_min": 16.6,
+      "distance_km": 4.73,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 19,
+      "delivery_time_min": 41.3
+    },
+    {
+      "order_id": 83,
+      "preparation_time_min": 12.5,
+      "distance_km": 11.54,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 22,
+      "delivery_time_min": 59.9
+    },
+    {
+      "order_id": 84,
+      "preparation_time_min": 23.7,
+      "distance_km": 12.62,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 9,
+      "order_hour": 14,
+      "delivery_time_min": 80.2
+    },
+    {
+      "order_id": 85,
+      "preparation_time_min": 53.6,
+      "distance_km": 16.4,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 9,
+      "delivery_time_min": 111.5
+    },
+    {
+      "order_id": 86,
+      "preparation_time_min": 27.6,
+      "distance_km": 1.07,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 8,
+      "delivery_time_min": 37.5
+    },
+    {
+      "order_id": 87,
+      "preparation_time_min": 11.0,
+      "distance_km": 5.85,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 21,
+      "delivery_time_min": 27.1
+    },
+    {
+      "order_id": 88,
+      "preparation_time_min": 6.6,
+      "distance_km": 2.44,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 8,
+      "delivery_time_min": 30.5
+    },
+    {
+      "order_id": 89,
+      "preparation_time_min": 24.4,
+      "distance_km": 10.38,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 13,
+      "delivery_time_min": 62.6
+    },
+    {
+      "order_id": 90,
+      "preparation_time_min": 17.7,
+      "distance_km": 14.98,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 9,
+      "order_hour": 14,
+      "delivery_time_min": 87.1
+    },
+    {
+      "order_id": 91,
+      "preparation_time_min": 13.6,
+      "distance_km": 18.55,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 5,
+      "order_hour": 18,
+      "delivery_time_min": 78.3
+    },
+    {
+      "order_id": 92,
+      "preparation_time_min": 8.4,
+      "distance_km": 6.59,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 18,
+      "delivery_time_min": 35.5
+    },
+    {
+      "order_id": 93,
+      "preparation_time_min": 15.1,
+      "distance_km": 14.02,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 5,
+      "order_hour": 19,
+      "delivery_time_min": 50.4
+    },
+    {
+      "order_id": 94,
+      "preparation_time_min": 16.9,
+      "distance_km": 3.14,
+      "traffic": "low",
+      "weather": "windy",
+      "active_orders_nearby": 2,
+      "order_hour": 13,
+      "delivery_time_min": 23.6
+    },
+    {
+      "order_id": 95,
+      "preparation_time_min": 14.0,
+      "distance_km": 2.06,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 5,
+      "order_hour": 11,
+      "delivery_time_min": 31.6
+    },
+    {
+      "order_id": 96,
+      "preparation_time_min": 27.4,
+      "distance_km": 19.21,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 14,
+      "delivery_time_min": 85.1
+    },
+    {
+      "order_id": 97,
+      "preparation_time_min": 30.4,
+      "distance_km": 1.52,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 16,
+      "delivery_time_min": 40.0
+    },
+    {
+      "order_id": 98,
+      "preparation_time_min": 11.5,
+      "distance_km": 1.99,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 6,
+      "order_hour": 10,
+      "delivery_time_min": 40.6
+    },
+    {
+      "order_id": 99,
+      "preparation_time_min": 10.0,
+      "distance_km": 9.8,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 1,
+      "order_hour": 17,
+      "delivery_time_min": 33.9
+    },
+    {
+      "order_id": 100,
+      "preparation_time_min": 19.9,
+      "distance_km": 15.25,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 20,
+      "delivery_time_min": 59.9
+    },
+    {
+      "order_id": 101,
+      "preparation_time_min": 9.0,
+      "distance_km": 16.74,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 4,
+      "order_hour": 19,
+      "delivery_time_min": 63.8
+    },
+    {
+      "order_id": 102,
+      "preparation_time_min": 27.1,
+      "distance_km": 14.28,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 17,
+      "delivery_time_min": 59.2
+    },
+    {
+      "order_id": 103,
+      "preparation_time_min": 12.6,
+      "distance_km": 9.65,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 5,
+      "order_hour": 23,
+      "delivery_time_min": 54.0
+    },
+    {
+      "order_id": 104,
+      "preparation_time_min": 23.8,
+      "distance_km": 9.87,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 10,
+      "order_hour": 11,
+      "delivery_time_min": 69.4
+    },
+    {
+      "order_id": 105,
+      "preparation_time_min": 27.4,
+      "distance_km": 17.93,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 23,
+      "delivery_time_min": 74.4
+    },
+    {
+      "order_id": 106,
+      "preparation_time_min": 8.5,
+      "distance_km": 4.5,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 5,
+      "order_hour": 22,
+      "delivery_time_min": 27.7
+    },
+    {
+      "order_id": 107,
+      "preparation_time_min": 19.1,
+      "distance_km": 18.75,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 11,
+      "delivery_time_min": 80.7
+    },
+    {
+      "order_id": 108,
+      "preparation_time_min": 62.3,
+      "distance_km": 5.88,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 9,
+      "order_hour": 19,
+      "delivery_time_min": 89.9
+    },
+    {
+      "order_id": 109,
+      "preparation_time_min": 21.7,
+      "distance_km": 12.09,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 7,
+      "order_hour": 20,
+      "delivery_time_min": 59.4
+    },
+    {
+      "order_id": 110,
+      "preparation_time_min": 31.8,
+      "distance_km": 15.59,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 7,
+      "order_hour": 17,
+      "delivery_time_min": 96.4
+    },
+    {
+      "order_id": 111,
+      "preparation_time_min": 16.5,
+      "distance_km": 6.43,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 9,
+      "order_hour": 17,
+      "delivery_time_min": 47.5
+    },
+    {
+      "order_id": 112,
+      "preparation_time_min": 32.8,
+      "distance_km": 4.55,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 16,
+      "delivery_time_min": 52.6
+    },
+    {
+      "order_id": 113,
+      "preparation_time_min": 32.2,
+      "distance_km": 16.49,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 8,
+      "delivery_time_min": 96.1
+    },
+    {
+      "order_id": 114,
+      "preparation_time_min": 9.0,
+      "distance_km": 16.36,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 8,
+      "delivery_time_min": 75.6
+    },
+    {
+      "order_id": 115,
+      "preparation_time_min": 29.1,
+      "distance_km": 6.72,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 12,
+      "delivery_time_min": 58.5
+    },
+    {
+      "order_id": 116,
+      "preparation_time_min": 15.9,
+      "distance_km": 6.46,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 8,
+      "order_hour": 12,
+      "delivery_time_min": 62.2
+    },
+    {
+      "order_id": 117,
+      "preparation_time_min": 13.3,
+      "distance_km": 14.02,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 5,
+      "order_hour": 9,
+      "delivery_time_min": 73.0
+    },
+    {
+      "order_id": 118,
+      "preparation_time_min": 9.7,
+      "distance_km": 10.17,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 10,
+      "order_hour": 18,
+      "delivery_time_min": 66.6
+    },
+    {
+      "order_id": 119,
+      "preparation_time_min": 18.1,
+      "distance_km": 8.68,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 9,
+      "order_hour": 17,
+      "delivery_time_min": 60.9
+    },
+    {
+      "order_id": 120,
+      "preparation_time_min": 21.9,
+      "distance_km": 6.59,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 10,
+      "delivery_time_min": 54.7
+    },
+    {
+      "order_id": 121,
+      "preparation_time_min": 31.4,
+      "distance_km": 2.43,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 9,
+      "delivery_time_min": 68.8
+    },
+    {
+      "order_id": 122,
+      "preparation_time_min": 19.3,
+      "distance_km": 15.39,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 1,
+      "order_hour": 15,
+      "delivery_time_min": 48.6
+    },
+    {
+      "order_id": 123,
+      "preparation_time_min": 14.1,
+      "distance_km": 9.85,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 19,
+      "delivery_time_min": 47.8
+    },
+    {
+      "order_id": 124,
+      "preparation_time_min": 13.3,
+      "distance_km": 18.16,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 5,
+      "order_hour": 15,
+      "delivery_time_min": 70.2
+    },
+    {
+      "order_id": 125,
+      "preparation_time_min": 23.8,
+      "distance_km": 4.19,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 5,
+      "order_hour": 12,
+      "delivery_time_min": 38.1
+    },
+    {
+      "order_id": 126,
+      "preparation_time_min": 27.1,
+      "distance_km": 11.96,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 2,
+      "order_hour": 11,
+      "delivery_time_min": 72.4
+    },
+    {
+      "order_id": 127,
+      "preparation_time_min": 18.2,
+      "distance_km": 9.06,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 21,
+      "delivery_time_min": 55.0
+    },
+    {
+      "order_id": 128,
+      "preparation_time_min": 15.8,
+      "distance_km": 17.67,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 8,
+      "order_hour": 18,
+      "delivery_time_min": 70.3
+    },
+    {
+      "order_id": 129,
+      "preparation_time_min": 20.3,
+      "distance_km": 12.89,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 10,
+      "delivery_time_min": 66.4
+    },
+    {
+      "order_id": 130,
+      "preparation_time_min": 9.3,
+      "distance_km": 9.52,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 5,
+      "order_hour": 18,
+      "delivery_time_min": 51.7
+    },
+    {
+      "order_id": 131,
+      "preparation_time_min": 10.4,
+      "distance_km": 7.55,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 8,
+      "delivery_time_min": 32.5
+    },
+    {
+      "order_id": 132,
+      "preparation_time_min": 20.7,
+      "distance_km": 15.97,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 18,
+      "delivery_time_min": 66.0
+    },
+    {
+      "order_id": 133,
+      "preparation_time_min": 18.5,
+      "distance_km": 15.6,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 13,
+      "delivery_time_min": 69.5
+    },
+    {
+      "order_id": 134,
+      "preparation_time_min": 12.6,
+      "distance_km": 16.2,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 18,
+      "delivery_time_min": 65.2
+    },
+    {
+      "order_id": 135,
+      "preparation_time_min": 11.0,
+      "distance_km": 2.64,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 6,
+      "order_hour": 19,
+      "delivery_time_min": 34.0
+    },
+    {
+      "order_id": 136,
+      "preparation_time_min": 14.1,
+      "distance_km": 17.33,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 11,
+      "order_hour": 23,
+      "delivery_time_min": 78.3
+    },
+    {
+      "order_id": 137,
+      "preparation_time_min": 14.7,
+      "distance_km": 12.29,
+      "traffic": "medium",
+      "weather": "windy",
+      "active_orders_nearby": 10,
+      "order_hour": 17,
+      "delivery_time_min": 64.6
+    },
+    {
+      "order_id": 138,
+      "preparation_time_min": 20.8,
+      "distance_km": 2.57,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 1,
+      "order_hour": 14,
+      "delivery_time_min": 35.7
+    },
+    {
+      "order_id": 139,
+      "preparation_time_min": 17.6,
+      "distance_km": 2.39,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 19,
+      "delivery_time_min": 24.7
+    },
+    {
+      "order_id": 140,
+      "preparation_time_min": 16.9,
+      "distance_km": 5.03,
+      "traffic": "high",
+      "weather": "windy",
+      "active_orders_nearby": 8,
+      "order_hour": 12,
+      "delivery_time_min": 46.4
+    },
+    {
+      "order_id": 141,
+      "preparation_time_min": 13.8,
+      "distance_km": 16.1,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 16,
+      "delivery_time_min": 76.8
+    },
+    {
+      "order_id": 142,
+      "preparation_time_min": 38.8,
+      "distance_km": 3.36,
+      "traffic": "medium",
+      "weather": "windy",
+      "active_orders_nearby": 8,
+      "order_hour": 20,
+      "delivery_time_min": 68.0
+    },
+    {
+      "order_id": 143,
+      "preparation_time_min": 8.4,
+      "distance_km": 2.44,
+      "traffic": "high",
+      "weather": "windy",
+      "active_orders_nearby": 11,
+      "order_hour": 20,
+      "delivery_time_min": 48.4
+    },
+    {
+      "order_id": 144,
+      "preparation_time_min": 17.3,
+      "distance_km": 5.35,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 1,
+      "order_hour": 17,
+      "delivery_time_min": 46.7
+    },
+    {
+      "order_id": 145,
+      "preparation_time_min": 14.6,
+      "distance_km": 7.77,
+      "traffic": "high",
+      "weather": "rain",
+      "active_orders_nearby": 11,
+      "order_hour": 17,
+      "delivery_time_min": 72.6
+    },
+    {
+      "order_id": 146,
+      "preparation_time_min": 7.9,
+      "distance_km": 1.31,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 14,
+      "delivery_time_min": 24.4
+    },
+    {
+      "order_id": 147,
+      "preparation_time_min": 9.0,
+      "distance_km": 14.42,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 21,
+      "delivery_time_min": 51.4
+    },
+    {
+      "order_id": 148,
+      "preparation_time_min": 16.6,
+      "distance_km": 11.95,
+      "traffic": "high",
+      "weather": "windy",
+      "active_orders_nearby": 9,
+      "order_hour": 17,
+      "delivery_time_min": 83.5
+    },
+    {
+      "order_id": 149,
+      "preparation_time_min": 9.1,
+      "distance_km": 18.28,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 4,
+      "order_hour": 23,
+      "delivery_time_min": 62.0
+    },
+    {
+      "order_id": 150,
+      "preparation_time_min": 14.6,
+      "distance_km": 4.05,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 18,
+      "delivery_time_min": 34.1
+    },
+    {
+      "order_id": 151,
+      "preparation_time_min": 21.0,
+      "distance_km": 2.26,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 9,
+      "order_hour": 18,
+      "delivery_time_min": 47.5
+    },
+    {
+      "order_id": 152,
+      "preparation_time_min": 35.3,
+      "distance_km": 15.57,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 23,
+      "delivery_time_min": 72.5
+    },
+    {
+      "order_id": 153,
+      "preparation_time_min": 19.6,
+      "distance_km": 12.61,
+      "traffic": "high",
+      "weather": "windy",
+      "active_orders_nearby": 11,
+      "order_hour": 17,
+      "delivery_time_min": 84.4
+    },
+    {
+      "order_id": 154,
+      "preparation_time_min": 11.2,
+      "distance_km": 16.24,
+      "traffic": "medium",
+      "weather": "windy",
+      "active_orders_nearby": 9,
+      "order_hour": 14,
+      "delivery_time_min": 67.2
+    },
+    {
+      "order_id": 155,
+      "preparation_time_min": 6.9,
+      "distance_km": 10.77,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 22,
+      "delivery_time_min": 56.2
+    },
+    {
+      "order_id": 156,
+      "preparation_time_min": 11.6,
+      "distance_km": 5.85,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 17,
+      "delivery_time_min": 36.2
+    },
+    {
+      "order_id": 157,
+      "preparation_time_min": 24.3,
+      "distance_km": 5.93,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 15,
+      "delivery_time_min": 49.6
+    },
+    {
+      "order_id": 158,
+      "preparation_time_min": 26.4,
+      "distance_km": 12.06,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 17,
+      "delivery_time_min": 58.8
+    },
+    {
+      "order_id": 159,
+      "preparation_time_min": 33.4,
+      "distance_km": 5.92,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 15,
+      "delivery_time_min": 58.8
+    },
+    {
+      "order_id": 160,
+      "preparation_time_min": 6.8,
+      "distance_km": 19.6,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 7,
+      "order_hour": 20,
+      "delivery_time_min": 70.5
+    },
+    {
+      "order_id": 161,
+      "preparation_time_min": 12.2,
+      "distance_km": 18.75,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 23,
+      "delivery_time_min": 64.8
+    },
+    {
+      "order_id": 162,
+      "preparation_time_min": 12.3,
+      "distance_km": 9.44,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 11,
+      "order_hour": 14,
+      "delivery_time_min": 54.3
+    },
+    {
+      "order_id": 163,
+      "preparation_time_min": 22.9,
+      "distance_km": 16.59,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 13,
+      "delivery_time_min": 76.5
+    },
+    {
+      "order_id": 164,
+      "preparation_time_min": 14.5,
+      "distance_km": 1.73,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 22,
+      "delivery_time_min": 45.1
+    },
+    {
+      "order_id": 165,
+      "preparation_time_min": 17.0,
+      "distance_km": 17.47,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 3,
+      "order_hour": 12,
+      "delivery_time_min": 68.8
+    },
+    {
+      "order_id": 166,
+      "preparation_time_min": 21.1,
+      "distance_km": 9.34,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 14,
+      "delivery_time_min": 45.3
+    },
+    {
+      "order_id": 167,
+      "preparation_time_min": 21.1,
+      "distance_km": 5.68,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 7,
+      "order_hour": 17,
+      "delivery_time_min": 55.5
+    },
+    {
+      "order_id": 168,
+      "preparation_time_min": 11.1,
+      "distance_km": 19.85,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 10,
+      "delivery_time_min": 70.1
+    },
+    {
+      "order_id": 169,
+      "preparation_time_min": 21.0,
+      "distance_km": 6.35,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 20,
+      "delivery_time_min": 46.0
+    },
+    {
+      "order_id": 170,
+      "preparation_time_min": 26.3,
+      "distance_km": 16.29,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 17,
+      "delivery_time_min": 68.1
+    },
+    {
+      "order_id": 171,
+      "preparation_time_min": 24.6,
+      "distance_km": 8.6,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 2,
+      "order_hour": 20,
+      "delivery_time_min": 56.3
+    },
+    {
+      "order_id": 172,
+      "preparation_time_min": 16.9,
+      "distance_km": 5.78,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 9,
+      "delivery_time_min": 41.7
+    },
+    {
+      "order_id": 173,
+      "preparation_time_min": 26.3,
+      "distance_km": 1.59,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 10,
+      "order_hour": 23,
+      "delivery_time_min": 51.3
+    },
+    {
+      "order_id": 174,
+      "preparation_time_min": 13.0,
+      "distance_km": 8.79,
+      "traffic": "high",
+      "weather": "rain",
+      "active_orders_nearby": 4,
+      "order_hour": 19,
+      "delivery_time_min": 60.7
+    },
+    {
+      "order_id": 175,
+      "preparation_time_min": 18.6,
+      "distance_km": 9.36,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 1,
+      "order_hour": 8,
+      "delivery_time_min": 43.6
+    },
+    {
+      "order_id": 176,
+      "preparation_time_min": 16.6,
+      "distance_km": 3.59,
+      "traffic": "high",
+      "weather": "rain",
+      "active_orders_nearby": 10,
+      "order_hour": 23,
+      "delivery_time_min": 69.0
+    },
+    {
+      "order_id": 177,
+      "preparation_time_min": 11.6,
+      "distance_km": 14.49,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 14,
+      "delivery_time_min": 52.0
+    },
+    {
+      "order_id": 178,
+      "preparation_time_min": 11.1,
+      "distance_km": 10.26,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 18,
+      "delivery_time_min": 41.1
+    },
+    {
+      "order_id": 179,
+      "preparation_time_min": 17.6,
+      "distance_km": 12.85,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 23,
+      "delivery_time_min": 69.5
+    },
+    {
+      "order_id": 180,
+      "preparation_time_min": 33.1,
+      "distance_km": 6.67,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 9,
+      "order_hour": 16,
+      "delivery_time_min": 55.1
+    },
+    {
+      "order_id": 181,
+      "preparation_time_min": 25.2,
+      "distance_km": 4.7,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 21,
+      "delivery_time_min": 51.8
+    },
+    {
+      "order_id": 182,
+      "preparation_time_min": 54.6,
+      "distance_km": 2.25,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 10,
+      "delivery_time_min": 77.6
+    },
+    {
+      "order_id": 183,
+      "preparation_time_min": 13.7,
+      "distance_km": 0.57,
+      "traffic": "medium",
+      "weather": "windy",
+      "active_orders_nearby": 11,
+      "order_hour": 15,
+      "delivery_time_min": 33.9
+    },
+    {
+      "order_id": 184,
+      "preparation_time_min": 15.8,
+      "distance_km": 18.59,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 1,
+      "order_hour": 22,
+      "delivery_time_min": 70.6
+    },
+    {
+      "order_id": 185,
+      "preparation_time_min": 8.2,
+      "distance_km": 12.67,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 17,
+      "delivery_time_min": 53.6
+    },
+    {
+      "order_id": 186,
+      "preparation_time_min": 49.7,
+      "distance_km": 10.97,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 7,
+      "order_hour": 18,
+      "delivery_time_min": 85.9
+    },
+    {
+      "order_id": 187,
+      "preparation_time_min": 26.9,
+      "distance_km": 9.36,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 10,
+      "order_hour": 17,
+      "delivery_time_min": 64.1
+    },
+    {
+      "order_id": 188,
+      "preparation_time_min": 11.9,
+      "distance_km": 4.22,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 8,
+      "delivery_time_min": 30.4
+    },
+    {
+      "order_id": 189,
+      "preparation_time_min": 29.8,
+      "distance_km": 19.6,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 23,
+      "delivery_time_min": 97.2
+    },
+    {
+      "order_id": 190,
+      "preparation_time_min": 13.9,
+      "distance_km": 18.51,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 7,
+      "order_hour": 11,
+      "delivery_time_min": 57.2
+    },
+    {
+      "order_id": 191,
+      "preparation_time_min": 13.5,
+      "distance_km": 16.73,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 23,
+      "delivery_time_min": 66.6
+    },
+    {
+      "order_id": 192,
+      "preparation_time_min": 23.5,
+      "distance_km": 3.78,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 8,
+      "order_hour": 15,
+      "delivery_time_min": 58.7
+    },
+    {
+      "order_id": 193,
+      "preparation_time_min": 13.6,
+      "distance_km": 15.5,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 8,
+      "delivery_time_min": 67.4
+    },
+    {
+      "order_id": 194,
+      "preparation_time_min": 7.5,
+      "distance_km": 6.91,
+      "traffic": "medium",
+      "weather": "windy",
+      "active_orders_nearby": 6,
+      "order_hour": 8,
+      "delivery_time_min": 32.0
+    },
+    {
+      "order_id": 195,
+      "preparation_time_min": 36.7,
+      "distance_km": 5.41,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 3,
+      "order_hour": 14,
+      "delivery_time_min": 58.9
+    },
+    {
+      "order_id": 196,
+      "preparation_time_min": 17.5,
+      "distance_km": 11.26,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 14,
+      "delivery_time_min": 45.7
+    },
+    {
+      "order_id": 197,
+      "preparation_time_min": 17.4,
+      "distance_km": 6.71,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 14,
+      "delivery_time_min": 43.5
+    },
+    {
+      "order_id": 198,
+      "preparation_time_min": 10.5,
+      "distance_km": 16.09,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 10,
+      "delivery_time_min": 47.1
+    },
+    {
+      "order_id": 199,
+      "preparation_time_min": 27.5,
+      "distance_km": 18.85,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 5,
+      "order_hour": 14,
+      "delivery_time_min": 89.6
+    },
+    {
+      "order_id": 200,
+      "preparation_time_min": 13.8,
+      "distance_km": 2.05,
+      "traffic": "medium",
+      "weather": "windy",
+      "active_orders_nearby": 5,
+      "order_hour": 12,
+      "delivery_time_min": 31.3
+    },
+    {
+      "order_id": 201,
+      "preparation_time_min": 20.1,
+      "distance_km": 14.3,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 9,
+      "order_hour": 17,
+      "delivery_time_min": 76.7
+    },
+    {
+      "order_id": 202,
+      "preparation_time_min": 28.6,
+      "distance_km": 17.13,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 9,
+      "order_hour": 12,
+      "delivery_time_min": 72.7
+    },
+    {
+      "order_id": 203,
+      "preparation_time_min": 36.2,
+      "distance_km": 6.87,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 21,
+      "delivery_time_min": 70.0
+    },
+    {
+      "order_id": 204,
+      "preparation_time_min": 10.1,
+      "distance_km": 11.57,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 20,
+      "delivery_time_min": 49.9
+    },
+    {
+      "order_id": 205,
+      "preparation_time_min": 27.2,
+      "distance_km": 18.09,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 1,
+      "order_hour": 8,
+      "delivery_time_min": 79.2
+    },
+    {
+      "order_id": 206,
+      "preparation_time_min": 22.1,
+      "distance_km": 6.0,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 2,
+      "order_hour": 10,
+      "delivery_time_min": 51.2
+    },
+    {
+      "order_id": 207,
+      "preparation_time_min": 17.3,
+      "distance_km": 5.32,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 22,
+      "delivery_time_min": 36.5
+    },
+    {
+      "order_id": 208,
+      "preparation_time_min": 14.8,
+      "distance_km": 7.93,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 3,
+      "order_hour": 8,
+      "delivery_time_min": 48.5
+    },
+    {
+      "order_id": 209,
+      "preparation_time_min": 13.7,
+      "distance_km": 8.3,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 5,
+      "order_hour": 21,
+      "delivery_time_min": 40.2
+    },
+    {
+      "order_id": 210,
+      "preparation_time_min": 23.1,
+      "distance_km": 8.45,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 12,
+      "delivery_time_min": 57.6
+    },
+    {
+      "order_id": 211,
+      "preparation_time_min": 16.4,
+      "distance_km": 18.16,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 17,
+      "delivery_time_min": 64.2
+    },
+    {
+      "order_id": 212,
+      "preparation_time_min": 10.3,
+      "distance_km": 9.95,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 8,
+      "delivery_time_min": 38.9
+    },
+    {
+      "order_id": 213,
+      "preparation_time_min": 19.3,
+      "distance_km": 4.37,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 22,
+      "delivery_time_min": 39.2
+    },
+    {
+      "order_id": 214,
+      "preparation_time_min": 17.5,
+      "distance_km": 0.71,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 9,
+      "order_hour": 17,
+      "delivery_time_min": 35.1
+    },
+    {
+      "order_id": 215,
+      "preparation_time_min": 14.3,
+      "distance_km": 1.55,
+      "traffic": "medium",
+      "weather": "windy",
+      "active_orders_nearby": 9,
+      "order_hour": 17,
+      "delivery_time_min": 36.7
+    },
+    {
+      "order_id": 216,
+      "preparation_time_min": 11.9,
+      "distance_km": 10.03,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 21,
+      "delivery_time_min": 38.1
+    },
+    {
+      "order_id": 217,
+      "preparation_time_min": 26.1,
+      "distance_km": 6.85,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 19,
+      "delivery_time_min": 49.3
+    },
+    {
+      "order_id": 218,
+      "preparation_time_min": 20.9,
+      "distance_km": 3.46,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 17,
+      "delivery_time_min": 54.7
+    },
+    {
+      "order_id": 219,
+      "preparation_time_min": 12.4,
+      "distance_km": 7.96,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 22,
+      "delivery_time_min": 51.0
+    },
+    {
+      "order_id": 220,
+      "preparation_time_min": 15.4,
+      "distance_km": 4.49,
+      "traffic": "medium",
+      "weather": "windy",
+      "active_orders_nearby": 2,
+      "order_hour": 16,
+      "delivery_time_min": 36.9
+    },
+    {
+      "order_id": 221,
+      "preparation_time_min": 24.7,
+      "distance_km": 11.34,
+      "traffic": "low",
+      "weather": "windy",
+      "active_orders_nearby": 6,
+      "order_hour": 10,
+      "delivery_time_min": 59.5
+    },
+    {
+      "order_id": 222,
+      "preparation_time_min": 14.0,
+      "distance_km": 8.22,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 1,
+      "order_hour": 10,
+      "delivery_time_min": 43.6
+    },
+    {
+      "order_id": 223,
+      "preparation_time_min": 13.0,
+      "distance_km": 12.92,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 14,
+      "delivery_time_min": 58.5
+    },
+    {
+      "order_id": 224,
+      "preparation_time_min": 8.6,
+      "distance_km": 1.35,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 10,
+      "delivery_time_min": 31.7
+    },
+    {
+      "order_id": 225,
+      "preparation_time_min": 30.1,
+      "distance_km": 7.11,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 18,
+      "delivery_time_min": 54.3
+    },
+    {
+      "order_id": 226,
+      "preparation_time_min": 14.7,
+      "distance_km": 16.62,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 20,
+      "delivery_time_min": 62.2
+    },
+    {
+      "order_id": 227,
+      "preparation_time_min": 11.0,
+      "distance_km": 13.18,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 22,
+      "delivery_time_min": 47.8
+    },
+    {
+      "order_id": 228,
+      "preparation_time_min": 28.3,
+      "distance_km": 6.58,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 9,
+      "order_hour": 23,
+      "delivery_time_min": 53.5
+    },
+    {
+      "order_id": 229,
+      "preparation_time_min": 11.3,
+      "distance_km": 17.81,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 12,
+      "delivery_time_min": 74.3
+    },
+    {
+      "order_id": 230,
+      "preparation_time_min": 33.9,
+      "distance_km": 9.05,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 19,
+      "delivery_time_min": 86.2
+    },
+    {
+      "order_id": 231,
+      "preparation_time_min": 7.2,
+      "distance_km": 2.76,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 11,
+      "delivery_time_min": 26.3
+    },
+    {
+      "order_id": 232,
+      "preparation_time_min": 19.0,
+      "distance_km": 17.22,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 17,
+      "delivery_time_min": 65.5
+    },
+    {
+      "order_id": 233,
+      "preparation_time_min": 27.1,
+      "distance_km": 19.1,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 21,
+      "delivery_time_min": 96.0
+    },
+    {
+      "order_id": 234,
+      "preparation_time_min": 53.5,
+      "distance_km": 10.41,
+      "traffic": "high",
+      "weather": "rain",
+      "active_orders_nearby": 6,
+      "order_hour": 14,
+      "delivery_time_min": 117.7
+    },
+    {
+      "order_id": 235,
+      "preparation_time_min": 9.0,
+      "distance_km": 1.44,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 17,
+      "delivery_time_min": 14.9
+    },
+    {
+      "order_id": 236,
+      "preparation_time_min": 28.2,
+      "distance_km": 13.38,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 5,
+      "order_hour": 12,
+      "delivery_time_min": 63.1
+    },
+    {
+      "order_id": 237,
+      "preparation_time_min": 9.9,
+      "distance_km": 8.29,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 23,
+      "delivery_time_min": 29.8
+    },
+    {
+      "order_id": 238,
+      "preparation_time_min": 34.9,
+      "distance_km": 16.26,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 10,
+      "delivery_time_min": 104.0
+    },
+    {
+      "order_id": 239,
+      "preparation_time_min": 14.9,
+      "distance_km": 14.93,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 17,
+      "delivery_time_min": 55.9
+    },
+    {
+      "order_id": 240,
+      "preparation_time_min": 24.6,
+      "distance_km": 5.12,
+      "traffic": "high",
+      "weather": "rain",
+      "active_orders_nearby": 7,
+      "order_hour": 16,
+      "delivery_time_min": 69.0
+    },
+    {
+      "order_id": 241,
+      "preparation_time_min": 19.3,
+      "distance_km": 18.34,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 9,
+      "order_hour": 17,
+      "delivery_time_min": 71.7
+    },
+    {
+      "order_id": 242,
+      "preparation_time_min": 8.1,
+      "distance_km": 8.3,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 9,
+      "delivery_time_min": 49.3
+    },
+    {
+      "order_id": 243,
+      "preparation_time_min": 15.1,
+      "distance_km": 4.02,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 11,
+      "order_hour": 15,
+      "delivery_time_min": 46.2
+    },
+    {
+      "order_id": 244,
+      "preparation_time_min": 19.7,
+      "distance_km": 1.68,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 18,
+      "delivery_time_min": 45.2
+    },
+    {
+      "order_id": 245,
+      "preparation_time_min": 5.1,
+      "distance_km": 7.32,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 9,
+      "order_hour": 18,
+      "delivery_time_min": 41.0
+    },
+    {
+      "order_id": 246,
+      "preparation_time_min": 10.2,
+      "distance_km": 10.25,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 17,
+      "delivery_time_min": 57.4
+    },
+    {
+      "order_id": 247,
+      "preparation_time_min": 12.1,
+      "distance_km": 12.51,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 7,
+      "order_hour": 20,
+      "delivery_time_min": 55.0
+    },
+    {
+      "order_id": 248,
+      "preparation_time_min": 33.6,
+      "distance_km": 19.83,
+      "traffic": "high",
+      "weather": "rain",
+      "active_orders_nearby": 7,
+      "order_hour": 20,
+      "delivery_time_min": 109.7
+    },
+    {
+      "order_id": 249,
+      "preparation_time_min": 13.8,
+      "distance_km": 19.61,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 4,
+      "order_hour": 23,
+      "delivery_time_min": 73.0
+    },
+    {
+      "order_id": 250,
+      "preparation_time_min": 14.2,
+      "distance_km": 17.55,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 9,
+      "order_hour": 19,
+      "delivery_time_min": 55.3
+    },
+    {
+      "order_id": 251,
+      "preparation_time_min": 24.7,
+      "distance_km": 0.52,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 1,
+      "order_hour": 10,
+      "delivery_time_min": 29.7
+    },
+    {
+      "order_id": 252,
+      "preparation_time_min": 21.3,
+      "distance_km": 2.68,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 2,
+      "order_hour": 17,
+      "delivery_time_min": 43.7
+    },
+    {
+      "order_id": 253,
+      "preparation_time_min": 30.8,
+      "distance_km": 4.72,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 10,
+      "order_hour": 19,
+      "delivery_time_min": 62.6
+    },
+    {
+      "order_id": 254,
+      "preparation_time_min": 10.0,
+      "distance_km": 17.73,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 14,
+      "delivery_time_min": 61.6
+    },
+    {
+      "order_id": 255,
+      "preparation_time_min": 16.2,
+      "distance_km": 11.66,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 22,
+      "delivery_time_min": 60.6
+    },
+    {
+      "order_id": 256,
+      "preparation_time_min": 19.3,
+      "distance_km": 18.2,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 19,
+      "delivery_time_min": 68.1
+    },
+    {
+      "order_id": 257,
+      "preparation_time_min": 31.7,
+      "distance_km": 19.83,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 14,
+      "delivery_time_min": 108.6
+    },
+    {
+      "order_id": 258,
+      "preparation_time_min": 10.8,
+      "distance_km": 8.53,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 9,
+      "order_hour": 22,
+      "delivery_time_min": 50.1
+    },
+    {
+      "order_id": 259,
+      "preparation_time_min": 14.1,
+      "distance_km": 15.13,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 13,
+      "delivery_time_min": 70.6
+    },
+    {
+      "order_id": 260,
+      "preparation_time_min": 14.7,
+      "distance_km": 19.73,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 5,
+      "order_hour": 8,
+      "delivery_time_min": 65.2
+    },
+    {
+      "order_id": 261,
+      "preparation_time_min": 23.8,
+      "distance_km": 7.11,
+      "traffic": "high",
+      "weather": "rain",
+      "active_orders_nearby": 1,
+      "order_hour": 19,
+      "delivery_time_min": 62.0
+    },
+    {
+      "order_id": 262,
+      "preparation_time_min": 8.4,
+      "distance_km": 10.9,
+      "traffic": "low",
+      "weather": "windy",
+      "active_orders_nearby": 8,
+      "order_hour": 19,
+      "delivery_time_min": 40.1
+    },
+    {
+      "order_id": 263,
+      "preparation_time_min": 14.7,
+      "distance_km": 10.79,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 12,
+      "delivery_time_min": 60.6
+    },
+    {
+      "order_id": 264,
+      "preparation_time_min": 6.8,
+      "distance_km": 17.0,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 8,
+      "order_hour": 21,
+      "delivery_time_min": 61.7
+    },
+    {
+      "order_id": 265,
+      "preparation_time_min": 18.7,
+      "distance_km": 1.21,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 5,
+      "order_hour": 11,
+      "delivery_time_min": 25.0
+    },
+    {
+      "order_id": 266,
+      "preparation_time_min": 33.9,
+      "distance_km": 14.96,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 14,
+      "delivery_time_min": 84.8
+    },
+    {
+      "order_id": 267,
+      "preparation_time_min": 30.7,
+      "distance_km": 2.62,
+      "traffic": "low",
+      "weather": "windy",
+      "active_orders_nearby": 4,
+      "order_hour": 17,
+      "delivery_time_min": 43.2
+    },
+    {
+      "order_id": 268,
+      "preparation_time_min": 30.2,
+      "distance_km": 9.08,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 14,
+      "delivery_time_min": 61.9
+    },
+    {
+      "order_id": 269,
+      "preparation_time_min": 7.8,
+      "distance_km": 9.58,
+      "traffic": "medium",
+      "weather": "rain",
+      "active_orders_nearby": 1,
+      "order_hour": 12,
+      "delivery_time_min": 39.4
+    },
+    {
+      "order_id": 270,
+      "preparation_time_min": 23.5,
+      "distance_km": 3.42,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 9,
+      "order_hour": 18,
+      "delivery_time_min": 47.7
+    },
+    {
+      "order_id": 271,
+      "preparation_time_min": 36.1,
+      "distance_km": 1.08,
+      "traffic": "medium",
+      "weather": "windy",
+      "active_orders_nearby": 7,
+      "order_hour": 17,
+      "delivery_time_min": 52.8
+    },
+    {
+      "order_id": 272,
+      "preparation_time_min": 19.8,
+      "distance_km": 2.8,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 13,
+      "delivery_time_min": 27.8
+    },
+    {
+      "order_id": 273,
+      "preparation_time_min": 18.2,
+      "distance_km": 9.41,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 13,
+      "delivery_time_min": 46.0
+    },
+    {
+      "order_id": 274,
+      "preparation_time_min": 15.9,
+      "distance_km": 19.68,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 1,
+      "order_hour": 8,
+      "delivery_time_min": 59.1
+    },
+    {
+      "order_id": 275,
+      "preparation_time_min": 12.5,
+      "distance_km": 11.07,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 18,
+      "delivery_time_min": 60.2
+    },
+    {
+      "order_id": 276,
+      "preparation_time_min": 34.9,
+      "distance_km": 7.67,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 12,
+      "delivery_time_min": 71.1
+    },
+    {
+      "order_id": 277,
+      "preparation_time_min": 26.5,
+      "distance_km": 16.94,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 22,
+      "delivery_time_min": 94.5
+    },
+    {
+      "order_id": 278,
+      "preparation_time_min": 13.8,
+      "distance_km": 9.56,
+      "traffic": "low",
+      "weather": "windy",
+      "active_orders_nearby": 2,
+      "order_hour": 13,
+      "delivery_time_min": 37.7
+    },
+    {
+      "order_id": 279,
+      "preparation_time_min": 10.3,
+      "distance_km": 6.98,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 11,
+      "delivery_time_min": 31.7
+    },
+    {
+      "order_id": 280,
+      "preparation_time_min": 12.9,
+      "distance_km": 5.92,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 16,
+      "delivery_time_min": 42.0
+    },
+    {
+      "order_id": 281,
+      "preparation_time_min": 21.1,
+      "distance_km": 3.38,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 8,
+      "order_hour": 10,
+      "delivery_time_min": 42.9
+    },
+    {
+      "order_id": 282,
+      "preparation_time_min": 9.4,
+      "distance_km": 2.88,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 7,
+      "order_hour": 23,
+      "delivery_time_min": 32.0
+    },
+    {
+      "order_id": 283,
+      "preparation_time_min": 29.0,
+      "distance_km": 12.68,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 9,
+      "delivery_time_min": 63.0
+    },
+    {
+      "order_id": 284,
+      "preparation_time_min": 7.7,
+      "distance_km": 10.67,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 5,
+      "order_hour": 16,
+      "delivery_time_min": 33.1
+    },
+    {
+      "order_id": 285,
+      "preparation_time_min": 20.5,
+      "distance_km": 11.72,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 20,
+      "delivery_time_min": 60.9
+    },
+    {
+      "order_id": 286,
+      "preparation_time_min": 18.5,
+      "distance_km": 1.87,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 18,
+      "delivery_time_min": 36.2
+    },
+    {
+      "order_id": 287,
+      "preparation_time_min": 12.6,
+      "distance_km": 9.51,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 10,
+      "order_hour": 9,
+      "delivery_time_min": 55.7
+    },
+    {
+      "order_id": 288,
+      "preparation_time_min": 21.2,
+      "distance_km": 2.69,
+      "traffic": "low",
+      "weather": "rain",
+      "active_orders_nearby": 10,
+      "order_hour": 21,
+      "delivery_time_min": 42.8
+    },
+    {
+      "order_id": 289,
+      "preparation_time_min": 14.4,
+      "distance_km": 7.81,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 1,
+      "order_hour": 23,
+      "delivery_time_min": 35.4
+    },
+    {
+      "order_id": 290,
+      "preparation_time_min": 24.8,
+      "distance_km": 8.4,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 12,
+      "delivery_time_min": 65.8
+    },
+    {
+      "order_id": 291,
+      "preparation_time_min": 21.2,
+      "distance_km": 4.32,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 10,
+      "delivery_time_min": 39.8
+    },
+    {
+      "order_id": 292,
+      "preparation_time_min": 9.4,
+      "distance_km": 12.21,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 8,
+      "order_hour": 18,
+      "delivery_time_min": 48.2
+    },
+    {
+      "order_id": 293,
+      "preparation_time_min": 10.1,
+      "distance_km": 8.57,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 3,
+      "order_hour": 15,
+      "delivery_time_min": 33.2
+    },
+    {
+      "order_id": 294,
+      "preparation_time_min": 14.2,
+      "distance_km": 4.7,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 11,
+      "order_hour": 11,
+      "delivery_time_min": 42.5
+    },
+    {
+      "order_id": 295,
+      "preparation_time_min": 17.7,
+      "distance_km": 10.16,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 2,
+      "order_hour": 20,
+      "delivery_time_min": 39.6
+    },
+    {
+      "order_id": 296,
+      "preparation_time_min": 24.6,
+      "distance_km": 18.41,
+      "traffic": "low",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 19,
+      "delivery_time_min": 69.9
+    },
+    {
+      "order_id": 297,
+      "preparation_time_min": 11.3,
+      "distance_km": 2.57,
+      "traffic": "high",
+      "weather": "windy",
+      "active_orders_nearby": 7,
+      "order_hour": 14,
+      "delivery_time_min": 40.0
+    },
+    {
+      "order_id": 298,
+      "preparation_time_min": 13.2,
+      "distance_km": 9.72,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 6,
+      "order_hour": 19,
+      "delivery_time_min": 43.1
+    },
+    {
+      "order_id": 299,
+      "preparation_time_min": 6.2,
+      "distance_km": 18.12,
+      "traffic": "high",
+      "weather": "clear",
+      "active_orders_nearby": 9,
+      "order_hour": 12,
+      "delivery_time_min": 78.9
+    },
+    {
+      "order_id": 300,
+      "preparation_time_min": 28.4,
+      "distance_km": 7.11,
+      "traffic": "medium",
+      "weather": "clear",
+      "active_orders_nearby": 5,
+      "order_hour": 22,
+      "delivery_time_min": 50.6
+    }
+  ],
+  "eda_plots": [
+    "active_orders_vs_delivery_time.png",
+    "categorical_boxplots.png",
+    "correlation_heatmap.png",
+    "delivery_time_distribution.png",
+    "distance_vs_delivery_time.png",
+    "order_hour_vs_delivery_time.png",
+    "prep_time_vs_delivery_time.png",
+    "traffic_distribution.png",
+    "weather_distribution.png"
+  ],
+  "model_plots": [
+    "actual_vs_predicted.png",
+    "feature_importance.png",
+    "model_comparison_metrics.png",
+    "residuals_distribution.png"
+  ],
+  "verification_max_diff": 2.842170943040401e-14
+}

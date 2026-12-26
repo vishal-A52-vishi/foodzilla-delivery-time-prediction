@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foodzilla — Food Delivery Time Prediction System</title>
+  <meta name="description" content="Foodzilla: Smart Food Delivery Time Prediction System powered by real Machine Learning models (Linear Regression, Random Forest, KNN, Decision Tree)." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="mobile-header">
+    <div style="display:flex; align-items:center; gap:0.55rem;">
+      <span style="font-size:1.3rem;">🛵</span>
+      <strong style="color:#f8fafc; font-size:1.05rem;">Foodzilla</strong>
+    </div>
+    <button class="menu-toggle" id="menuToggle" type="button">☰ Menu</button>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🛵</div>
+        <div class="brand-name">Foodzilla</div>
+        <div class="brand-sub">Delivery Time Predictor</div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-btn active" data-page="home" type="button">🏠 Home Dashboard</button>
+        <button class="nav-btn" data-page="eda" type="button">📊 Data Analysis</button>
+        <button class="nav-btn" data-page="models" type="button">⚖️ Model Comparison</button>
+        <button class="nav-btn" data-page="predict" type="button">⏱️ Delivery Time Prediction</button>
+        <button class="nav-btn" data-page="info" type="button">ℹ️ Model Information</button>
+      </nav>
+
+      <div class="sidebar-model-box" id="sidebarModelBox">
+        <div class="sidebar-model-label">Active Model</div>
+        <div class="sidebar-model-name">Loading…</div>
+      </div>
+      <div class="sidebar-caption" id="sidebarCaption"></div>
+    </aside>
+
+    <main class="main">
+      <div id="appRoot">
+        <div class="section-card" style="text-align:center; padding:3rem;">
+          <p style="color:#94a3b8;">Loading Foodzilla ML dashboard and trained model weights…</p>
+        </div>
+      </div>
+
+      <footer class="app-footer">
+        Developed by <strong>VISHAL A</strong> | <strong>RAM KUMAR V</strong> | <strong>SARAN KUMAR R</strong> | <strong>VIGNESHWARAN</strong>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
