@@ -525,11 +525,11 @@ def render_kpi_card(label: str, value: str, subtitle: str = "") -> str:
 PROJECT_CREATORS = [
     "VISHAL A",
     "RAM KUMAR V",
-    "SARAN KUMAR R",
+    "SARANKUMAR R",
     "VIGNESHWARAN",
 ]
 
-FOOTER_TEXT = "Developed by VISHAL A | RAM KUMAR V | SARAN KUMAR R | VIGNESHWARAN"
+FOOTER_TEXT = "Developed by VISHAL A | RAM KUMAR V | SARANKUMAR R | VIGNESHWARAN"
 
 
 def _creator_initials(name: str) -> str:
@@ -563,7 +563,7 @@ def render_footer() -> None:
     st.markdown(
         f'<div class="app-footer">'
         f'Developed by <strong>VISHAL A</strong> | <strong>RAM KUMAR V</strong> | '
-        f'<strong>SARAN KUMAR R</strong> | <strong>VIGNESHWARAN</strong>'
+        f'<strong>SARANKUMAR R</strong> | <strong>VIGNESHWARAN</strong>'
         f'</div>',
         unsafe_allow_html=True,
     )

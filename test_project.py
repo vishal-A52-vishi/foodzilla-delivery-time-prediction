@@ -153,7 +153,7 @@ def test_streamlit_all_pages_and_prediction() -> None:
         "⏱️ Delivery Time Prediction",
         "ℹ️ Model Information",
     ]
-    creators = ["VISHAL A", "RAM KUMAR V", "SARAN KUMAR R", "VIGNESHWARAN"]
+    creators = ["VISHAL A", "RAM KUMAR V", "SARANKUMAR R", "VIGNESHWARAN"]
     for page_name in pages:
         at.sidebar.radio[0].set_value(page_name).run()
         assert not at.exception, f"Page '{page_name}' raised exception: {at.exception}"

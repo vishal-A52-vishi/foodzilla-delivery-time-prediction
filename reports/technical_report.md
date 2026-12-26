@@ -1,6 +1,6 @@
 # Technical Project Report: Smart Food Delivery Time Prediction Using Machine Learning
 
-**Project Team:** VISHAL A | RAM KUMAR V | SARAN KUMAR R | VIGNESHWARAN
+**Project Team:** VISHAL A | RAM KUMAR V | SARANKUMAR R | VIGNESHWARAN
 
 ## 1. Executive Summary
 

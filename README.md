@@ -10,10 +10,10 @@ A complete, end-to-end Machine Learning internship project that predicts estimat
 
 - **VISHAL A**
 - **RAM KUMAR V**
-- **SARAN KUMAR R**
+- **SARANKUMAR R**
 - **VIGNESHWARAN**
 
-Developed by VISHAL A | RAM KUMAR V | SARAN KUMAR R | VIGNESHWARAN
+Developed by VISHAL A | RAM KUMAR V | SARANKUMAR R | VIGNESHWARAN
 
 ---
 
